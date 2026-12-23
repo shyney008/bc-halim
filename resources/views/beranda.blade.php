@@ -60,10 +60,11 @@
         <div class="max-w-6xl mx-auto">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach ($layanan as $item)
-                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
+                    <a href="{{ route('layanan.detail', $item['slug']) }}"
+                        class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition">
                         <h2 class="text-amber-600 font-bold text-lg mb-2">{{ $item['judul'] }}</h2>
                         <p class="text-gray-600 text-sm">{{ $item['deskripsi'] }}</p>
-                    </div>
+                    </a>
                 @endforeach
             </div>
         </div>
@@ -114,19 +115,21 @@
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-sky-100 p-5">
                 <h3 class="font-semibold text-sky-950">Apakah ada biaya admin lewat chat atau nomor pribadi?</h3>
-                <p class="text-gray-600 text-sm mt-2">Tidak. Berhati-hatilah terhadap pihak yang mengatasnamakan petugas Bea Cukai dan meminta transfer dana ke rekening perorangan.</p>
+                <p class="text-gray-600 text-sm mt-2">Tidak. Berhati-hatilah terhadap pihak yang mengatasnamakan petugas
+                    Bea Cukai dan meminta transfer dana ke rekening perorangan.</p>
             </div>
             <div class="bg-white rounded-xl shadow-sm border border-sky-100 p-5">
                 <h3 class="font-semibold text-sky-950">Di mana saya bisa melihat detail tiap layanan?</h3>
                 <p class="text-gray-600 text-sm mt-2">
-                    Pilih salah satu kartu layanan pada bagian Layanan di atas untuk membuka halaman pe jelasan masing-masing layanan.
+                    Pilih salah satu kartu layanan pada bagian Layanan di atas untuk membuka halaman pe jelasan
+                    masing-masing layanan.
                 </p>
             </div>
         </div>
     </section>
 
     {{-- Seksi Kontak & Footer --}}
-    <footer id="kontak" class="bg-sky-950 text-sky-100 mt-8">
+    <footer id="kontak" class="bg-sky-950 text-s ky-100 mt-8">
         <div class="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
                 <p class="text-amber-400 text-xs font-semibold uppercase tracking-wider">Kontak Kami</p>
@@ -140,7 +143,7 @@
                 <div class="flex flex-wrap md:justify-end gap-4 text-sky-200">
                     <a href="{{ route('beranda') }}" class="hover:text-amber-400">Beranda</a>
                     <a href="#layanan" class="hover:text-amber-400">Layanan</a>
-                    <a href="#informasi" class="hover:text-amber-400">Informasi</a> 
+                    <a href="#informasi" class="hover:text-amber-400">Informasi</a>
                     <a href="faq" class="hover:text-amber-400">FAQ</a>
                 </div>
             </div>
