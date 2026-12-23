@@ -43,18 +43,73 @@ class HomeController extends Controller
 
         return view('beranda', compact('layanan'));
     }
-
     public function search(Request $request)
     {
-        $keyword = strtolower(trim($request->query('q', '')));
+        $keyword = strtolower(trim($request->input('q', '')));
 
-        $hasil = match ($keyword) {
-            'imei' => 'Silakan menuju menu Registrasi IMEI dengan menyiapkan paspor dan boarding pass.',
-            'kurs' => 'Kurs pajak mingguan dapat dilihat di halaman Info Lainnya.',
-            'help' => 'Coba ketik: imei, kurs, atau barang kiriman.',
-            default => "Menampilkan hasil pencarian untuk: {$keyword}",
-        };
+        if ($keyword === '') {
+            return back()->with('hasil_cari', [
+                'tipe' => 'warning',
+                'judul' => 'Kata kunci kosong',
+                'pesan' => 'Silakan masukkan kata kunci pencarian seperti "imei", "barang kiriman", atau ketik "help" untuk bantuan.',
+            ]);
+        }
 
-        return back()->with('hasil_cari', $hasil)->withInput();
+        // Daftar respons berdasarkan kata kunci
+        $kamus = [
+            'help' => [
+                'tipe' => 'info',
+                'judul' => 'Panduan Pencarian',
+                'pesan' => 'Kamu bisa mengetik kata kunci berikut: "imei", "barang kiriman", "barang pindahan", "penipuan", "kedatangan", atau "kurs".',
+            ],
+            'bantuan' => [
+                'tipe' => 'info',
+                'judul' => 'Panduan Pencarian',
+                'pesan' => 'Kamu bisa mengetik kata kunci berikut: "imei", "barang kiriman", "barang pindahan", "penipuan", "kedatangan", atau "kurs".',
+            ],
+            'imei' => [
+                'tipe' => 'success',
+                'judul' => 'Registrasi IMEI',
+                'pesan' => 'Registrasi IMEI dilakukan untuk perangkat telekomunikasi yang dibawa dari luar negeri. Siapkan paspor, boarding pass, dan nomor IMEI perangkat.',
+            ],
+            'kiriman' => [
+                'tipe' => 'success',
+                'judul' => 'Barang Kiriman',
+                'pesan' => 'Untuk melacak barang kiriman dari luar negeri, siapkan nomor resi (tracking number) atau nomor CN/PIBK.',
+            ],
+            'pindahan' => [
+                'tipe' => 'success',
+                'judul' => 'Barang Pindahan',
+                'pesan' => 'Fasilitas pembebasan bea masuk barang pindahan berlaku bagi warga yang kembali menetap di Indonesia sesuai syarat kepabeanan.',
+            ],
+            'penipuan' => [
+                'tipe' => 'warning',
+                'judul' => 'Waspada Penipuan',
+                'pesan' => 'Bea Cukai tidak pernah meminta transfer pembayaran ke rekening pribadi. Pembayaran resmi hanya melalui kode billing negara.',
+            ],
+            'kedatangan' => [
+                'tipe' => 'success',
+                'judul' => 'Kedatangan Penumpang',
+                'pesan' => 'Penumpang internasional di Bandara Halim Perdanakusuma wajib mengisi Electronic Customs Declaration (e-CD) sebelum keluar area kedatangan.',
+            ],
+            'kurs' => [
+                'tipe' => 'info',
+                'judul' => 'Kurs Pajak',
+                'pesan' => 'Kurs pajak digunakan untuk menghitung nilai pabean dan bea masuk dalam rupiah. Silakan cek menu Info Lainnya untuk pembaruan terbaru.',
+            ],
+        ];
+
+        foreach ($kamus as $kunci => $respon) {
+            if (str_contains($keyword, $kunci)) {
+                return back()->with('hasil_cari', $respon);
+            }
+        }
+
+        return back()->with('hasil_cari', [
+            'tipe' => 'error',
+            'judul' => 'Tidak ditemukan',
+            'pesan' => "Maaf, tidak ada informasi yang cocok untuk \"{$request->input('q')}\". Coba ketik \"help\" untuk melihat daftar kata kunci.",
+        ]);
     }
+
 }
